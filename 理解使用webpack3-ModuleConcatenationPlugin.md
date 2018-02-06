@@ -192,3 +192,14 @@ webpack3打包后结果
 如果看官方文档，文档写了一个复杂的伪算法，感兴趣的可以研究下 [ModuleConcatenationPlugin](https://doc.webpack-china.org/plugins/module-concatenation-plugin/#src/components/Sidebar/Sidebar.jsx)
 
 其实原理很简单：将所有模块的代码按照引用顺序放在一个函数作用域里，然后适当的重命名一些变量以防止变量名冲突。但是为了在 Webpack 中使用这个功能，你的代码必须是用 ES2015 的模块语法写的。
+
+不支持 CommonJS 模块语法的原因是，这种模块语法中的模块是可以动态加载的，例如下面这段代码：
+
+    var directory = './modules/'
+    if (Math.random() > 0.1) {
+      modules.exports = require(directory + 'a.js')
+    } else {
+      modules.exports = require(directory + 'b.js')
+    }
+
+这种情况下很难分析出模块之间的依赖关系及输出的变量。而 ES2015 的模块语法规定 import 和 export 关键字必须在顶层、模块路径只能用字符串字面量，这种“强制静态化”的做法使代码在编译时就能确定模块的依赖关系，以及输入和输出的变量，所以这种功能实现起来会更加简便。
