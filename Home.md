@@ -2,7 +2,7 @@
 
 # 目录
 
-[前端知识](https://github.com/getElement/technical-article/wiki/%E5%89%8D%E7%AB%AF%E8%84%91%E5%9B%BE)
+[前端技能-脑图](https://github.com/getElement/technical-article/wiki/%E5%89%8D%E7%AB%AF%E8%84%91%E5%9B%BE)
 
 [理解使用webpack3 ModuleConcatenationPlugin](https://github.com/getElement/technical-article/wiki/%E7%90%86%E8%A7%A3%E4%BD%BF%E7%94%A8webpack3-ModuleConcatenationPlugin)
 
